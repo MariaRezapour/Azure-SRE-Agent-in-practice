@@ -18,12 +18,23 @@ why, and decide how much power it gets to fix it.
 
 ## The story
 
-![One change, one night](images/timeline.svg)
+![Friday's quick fix, Saturday's 2 a.m. alarm](images/timeline.svg)
 
-On Friday at 18:00 a colleague "troubleshoots" `vm-win` and forgets two things: a
-diagnostics task that keeps the CPU busy, and a temporary NSG rule that opens RDP
-to anyone. At 02:07 the CPU alert fires. The rest of this guide is what happens next.
-In the lab, the script `break.sh` plays the colleague.
+**Friday, 17:30.** Users report that the app on `vm-win` is slow. A colleague wants
+performance data from the whole weekend, so he uses **Run Command** to create a scheduled
+task, **Friday-Diagnostics**, that runs a small data-collection script.
+He also wants to check the results from home on Saturday, but RDP is blocked from outside.
+So he adds a **"temporary" NSG rule** that opens RDP (port 3389) to the internet.
+
+**Friday, 18:00.** He goes home. What he didn't notice: his script has a bug, an endless loop
+that keeps every CPU core busy. And the "temporary" rule is still open.
+
+**Saturday, 02:07.** The CPU has been at 100% for hours, and the alert fires.
+Nobody is awake, but the SRE Agent is. The rest of this guide is what happens next.
+
+> In this lab, `break.sh` does exactly what the colleague did: it creates the
+> Friday-Diagnostics task with the buggy loop and adds the RDP rule. The lab VM has no
+> public IP, so the open port is not a real risk here.
 
 ## What you need
 
