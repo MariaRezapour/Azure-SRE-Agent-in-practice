@@ -4,7 +4,6 @@ A production VM hits 100% CPU at 2 a.m. Nobody is awake, but an AI agent is.
 In this scenario you break a lab VM on purpose, let the **Azure SRE Agent** find out
 why, and decide how much power it gets to fix it.
 
-> Last tested: December 2026, Azure SRE Agent (generally available since March 2026)
 
 ![The lab, the agent and you](images/overview.svg)
 
