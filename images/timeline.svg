@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="960" height="210" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Timeline: Friday 18:00 the change, 02:07 the alarm, 02:09 the investigation, 02:14 the wall and the fix, Monday 09:00 the audit">
+  <title>One change, one night</title>
+  <rect width="960" height="210" rx="12" fill="#ffffff"/>
+  <text x="24" y="34" font-size="16" font-weight="600" fill="#111827">One change, one night</text>
+  <line x1="96" y1="110" x2="864" y2="110" stroke="#d1d5db" stroke-width="4"/>
+  <g text-anchor="middle">
+    <text x="96" y="84" font-weight="600" fill="#ea580c">Fri 18:00</text>
+    <circle cx="96" cy="110" r="11" fill="#ea580c"/>
+    <text x="96" y="146" font-weight="600" fill="#111827">The change</text>
+    <text x="96" y="166" font-size="12" fill="#4b5563">break.sh: CPU task</text>
+    <text x="96" y="182" font-size="12" fill="#4b5563">+ RDP rule</text>
+
+    <text x="288" y="84" font-weight="600" fill="#2563eb">Sat 02:07</text>
+    <circle cx="288" cy="110" r="11" fill="#2563eb"/>
+    <text x="288" y="146" font-weight="600" fill="#111827">The alarm</text>
+    <text x="288" y="166" font-size="12" fill="#4b5563">CPU alert fires</text>
+
+    <text x="480" y="84" font-weight="600" fill="#2563eb">02:09</text>
+    <circle cx="480" cy="110" r="11" fill="#2563eb"/>
+    <text x="480" y="146" font-weight="600" fill="#111827">Investigation</text>
+    <text x="480" y="166" font-size="12" fill="#4b5563">the agent connects the clues</text>
+
+    <text x="672" y="84" font-weight="600" fill="#2563eb">02:14</text>
+    <circle cx="672" cy="110" r="11" fill="#2563eb"/>
+    <text x="672" y="146" font-weight="600" fill="#111827">The wall, then the fix</text>
+    <text x="672" y="166" font-size="12" fill="#4b5563">roles added, you approve</text>
+
+    <text x="864" y="84" font-weight="600" fill="#16a34a">Mon 09:00</text>
+    <circle cx="864" cy="110" r="11" fill="#16a34a"/>
+    <text x="864" y="146" font-weight="600" fill="#111827">The audit</text>
+    <text x="864" y="166" font-size="12" fill="#4b5563">who did what?</text>
+  </g>
+</svg>
