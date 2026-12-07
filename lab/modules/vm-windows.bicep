@@ -114,6 +114,23 @@ resource initDataDisk 'Microsoft.Compute/virtualMachines/runCommands@2024-03-01'
   }
 }
 
+// Turn on the Windows logs the agent needs to find a cause without logging in:
+// the Task Scheduler log (off by default) and process-creation auditing with the
+// command line. The DCR then sends these events to the workspace.
+resource enableAuditLogs 'Microsoft.Compute/virtualMachines/runCommands@2024-03-01' = {
+  parent: vm
+  name: 'enable-audit-logs'
+  location: location
+  properties: {
+    source: {
+      script: 'wevtutil sl Microsoft-Windows-TaskScheduler/Operational /e:true; auditpol /set /subcategory:"Process Creation" /success:enable; auditpol /set /subcategory:"Other Object Access Events" /success:enable; reg add HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System\\Audit /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 1 /f'
+    }
+  }
+  dependsOn: [
+    initDataDisk
+  ]
+}
+
 // The Azure Monitor Agent.
 resource ama 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   parent: vm
@@ -128,6 +145,7 @@ resource ama 'Microsoft.Compute/virtualMachines/extensions@2024-03-01' = {
   }
   dependsOn: [
     initDataDisk
+    enableAuditLogs
   ]
 }
 
