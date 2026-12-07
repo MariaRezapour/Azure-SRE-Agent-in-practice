@@ -12,8 +12,8 @@ Everything both sessions need: **Azure Monitoring from Zero to Automated** and
 | Resource | Used for |
 |----------|----------|
 | Log Analytics workspace `law-monitor-lab` | Everything lands here |
-| Data collection rule `dcr-monitor-lab` | Per-drive disk, CPU (total and per process), memory, Windows errors, shutdown events (1074, 6006, 6008) |
-| Windows VM `vm-win` (Standard_D2s_v5) with the Azure Monitor Agent | Heartbeats, counters and events |
+| Data collection rule `dcr-monitor-lab` | Per-drive disk, CPU (total and per process), memory, Windows errors, shutdown events (1074, 6006, 6008), scheduled-task events, new processes with their command line (4688) |
+| Windows VM `vm-win` (Standard_D2s_v5) with the Azure Monitor Agent | Heartbeats, counters and events. A one-time Run Command turns on the Task Scheduler log and process auditing, so the agent can find the cause from the logs instead of running commands inside a busy VM |
 | A small C: drive (30 GB) and an empty 128 GB data disk (E:) | Makes the `_Total` trap visible |
 | VNet `vnet-lab` with an NSG, no public IP | Connect with Run Command, not RDP |
 | Daily shutdown at 19:00 | So a forgotten lab doesn't cost money all night |
@@ -48,7 +48,8 @@ Data starts arriving about 10–15 minutes after the deployment finishes.
 | `SkuNotAvailable` or `AllocationFailed` | No capacity for that VM size, or your subscription can't use it. Add `vmSize='<another size>'`. List the sizes you can use: `az vm list-skus -l <region> --size Standard_D2 --all --query "[?restrictions[0]==null].name" -o tsv` |
 | `Disk vm-win-data already exists` | A failed VM left its disks behind. Delete unattached disks: `az disk list -g rg-monitor-lab --query "[?diskState=='Unattached'].id" -o tsv \| xargs -r az disk delete --yes --ids` |
 | Activity Log setting: `ResourceNotFound` | An old subscription setting points to a deleted workspace. `az monitor diagnostic-settings subscription delete --name activity-log-to-lab-workspace --yes`, then deploy again |
-| DCR: `InvalidOutputTable` (`Microsoft-Perf` / `Microsoft-Event` not available) | The workspace is brand new (or was just recovered after a delete) and its tables aren't ready yet. Wait 5 minutes and run the same deploy command again |
+| DCR: `InvalidOutputTable` (`Microsoft-Perf` / `Microsoft-Event` not available) | The template now waits for these tables, so this should be rare. If you still see it, the workspace was just restored after a delete: wait 5 minutes and run the same deploy command again |
+| `InvalidDeploymentLocation`: the deployment already exists in another location | A deployment name can only be used in one region. Delete the old record (`az deployment sub delete --name monitor-lab`, no resources are deleted) or use a new name |
 | Moving to another region | Delete the resource group first (`az group delete -n rg-monitor-lab --yes`) and use a new deployment name |
 
 ## Show the Policy at work
